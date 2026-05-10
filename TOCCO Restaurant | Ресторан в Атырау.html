@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOCCO Restaurant | Ресторан в Атырау</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c8956c;
+            --accent-light: #d4a574;
+            --cream: #f5f0e8;
+            --cream-dark: #e8e0d0;
+            --text: #2c2c2c;
+            --text-light: #666;
+            --white: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+        header { background: var(--primary); padding: 15px 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon { width: 50px; height: 50px; }
+        .logo-text { color: var(--white); font-family: 'Playfair Display', serif; display: flex; align-items: center; }
+        
+        
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a { color: var(--white); text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; transition: color 0.3s; position: relative; }
+        nav a:hover { color: var(--accent); }
+        nav a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s; }
+        nav a:hover::after { width: 100%; }
+        .lang-switcher { display: flex; gap: 8px; background: rgba(255,255,255,0.9); padding: 5px; border-radius: 5px; }
+        .lang-btn { background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 5px 12px; cursor: pointer; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; border-radius: 3px; }
+        .lang-btn:hover, .lang-btn.active { background: var(--primary); border-color: var(--primary); color: var(--white); }
+        .hero { height: 100vh; background: var(--cream); display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+        .hero-content { position: relative; z-index: 2; }
+        
+        
+        .hero h2 { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--primary); letter-spacing: 8px; margin-bottom: 15px; }
+        .hero h2 span { color: var(--accent); }
+        .hero p { color: var(--primary); font-size: 1.1rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 40px; opacity:0.8; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 14px 35px; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s; border-radius: 3px; cursor: pointer; border: none; font-family: 'Montserrat', sans-serif; font-weight: 500; }
+        .btn-primary { background: var(--primary); color: var(--white); }
+        .btn-primary:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: var(--white); transform: translateY(-2px); }
+        section { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; }
+        .section-title .divider { width: 60px; height: 3px; background: var(--accent); margin: 0 auto; }
+        .section-title p { color: var(--text-light); margin-top: 15px; font-size: 0.95rem; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-image { position: relative; }
+        .about-image::before { content: ''; position: absolute; top: -20px; left: -20px; right: 20px; bottom: 20px; border: 2px solid var(--accent); border-radius: 5px; z-index: -1; }
+        .about-text h3 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 20px; color: var(--primary); }
+        .about-text p { color: var(--text-light); margin-bottom: 15px; line-height: 1.8; }
+        .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 50px; }
+        .feature { text-align: center; padding: 30px; background: var(--white); border-radius: 5px; transition: transform 0.3s; }
+        .feature:hover { transform: translateY(-5px); }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .feature h4 { font-size: 1rem; margin-bottom: 10px; color: var(--primary); }
+        .feature p { font-size: 0.85rem; color: var(--text-light); }
+        .menu-section { background: var(--primary); padding: 100px 20px; }
+        .menu-section .section-title h2, .menu-section .section-title p { color: var(--white); }
+        .menu-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; }
+        .menu-tab { padding: 12px 25px; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: var(--white); cursor: pointer; font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; transition: all 0.3s; border-radius: 3px; }
+        .menu-tab:hover, .menu-tab.active { background: var(--accent); border-color: var(--accent); }
+        .menu-content { display: none; }
+        .menu-content.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .menu-category { background: rgba(255,255,255,0.05); border-radius: 5px; padding: 30px; border: 1px solid rgba(255,255,255,0.1); }
+        .menu-category h3 { color: var(--accent); font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid rgba(200,149,108,0.3); text-transform: uppercase; letter-spacing: 2px; }
+        .menu-item { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px dashed rgba(255,255,255,0.1); }
+        .menu-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .menu-item-info h4 { color: var(--white); font-size: 0.95rem; margin-bottom: 5px; font-weight: 600; }
+        .menu-item-info p { color: rgba(255,255,255,0.5); font-size: 0.8rem; line-height: 1.4; }
+        .menu-item-price { color: var(--accent); font-weight: 700; font-size: 1rem; white-space: nowrap; margin-left: 15px; }
+        .menu-note { text-align: center; margin-top: 40px; color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+        .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 30px; color: var(--primary); }
+        .contact-item { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 25px; }
+        .contact-icon { width: 50px; height: 50px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.3rem; flex-shrink: 0; }
+        .contact-details h4 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light); margin-bottom: 5px; }
+        .contact-details p, .contact-details a { color: var(--primary); font-size: 1.1rem; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        .contact-details a:hover { color: var(--accent); }
+        .contact-map { background: var(--cream-dark); border-radius: 5px; overflow: hidden; position: relative; min-height: 400px; display: flex; align-items: center; justify-content: center; }
+        .map-placeholder { text-align: center; padding: 40px; }
+        .map-placeholder h4 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--primary); margin-bottom: 15px; }
+        .map-placeholder p { color: var(--text-light); margin-bottom: 20px; }
+        .map-link { display: inline-block; padding: 12px 30px; background: var(--accent); color: var(--white); text-decoration: none; border-radius: 3px; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; transition: background 0.3s; }
+        .map-link:hover { background: var(--accent-light); }
+        footer { background: var(--primary); color: var(--white); padding: 60px 20px 30px; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 15px; }
+        .footer-brand h3 span { color: var(--accent); }
+        .footer-brand p { color: rgba(255,255,255,0.5); font-size: 0.9rem; line-height: 1.6; }
+        .footer-links h4 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; color: var(--accent); }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--accent); }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            nav { position: fixed; top: 70px; left: 0; right: 0; background: var(--primary); padding: 20px; transform: translateY(-150%); transition: transform 0.3s; }
+            nav.active { transform: translateY(0); }
+            nav ul { flex-direction: column; gap: 15px; }
+            .hero h2 { font-size: 2rem; }
+            .about-grid, .contacts-grid { grid-template-columns: 1fr; }
+            .features { grid-template-columns: 1fr; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .section-title h2 { font-size: 1.8rem; }
+        }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <a href="#" class="logo" style="text-decoration:none;">
+            
+            <div class="logo-text" style="display:flex; align-items:baseline; gap:10px;">
+                <h1 style="font-size:2.2rem; letter-spacing:6px; font-weight:700; color:var(--white); font-family:'Playfair Display', serif;">TO<span style="color:var(--accent);">CC</span>O</h1>
+                <span style="font-size:0.75rem; letter-spacing:4px; text-transform:uppercase; color:var(--accent); font-weight:300;">Restaurant</span>
+            </div>
+        </a>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">&#9776;</button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="#about" data-ru="О нас" data-kz="Біз туралы" data-en="About">О нас</a></li>
+                <li><a href="#menu" data-ru="Меню" data-kz="Мәзір" data-en="Menu">Меню</a></li>
+                <li><a href="#contacts" data-ru="Контакты" data-kz="Байланыс" data-en="Contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+            <button class="lang-btn" onclick="setLang('kz')">KZ</button>
+            <button class="lang-btn" onclick="setLang('en')">EN</button>
+        </div>
+    </div>
+</header>
+
+<section class="hero" style="padding:0; max-width:100%;">
+    <div class="hero-content">
+        <h2 style="font-size:5rem; letter-spacing:12px; margin-bottom:20px; color:var(--primary);">TO<span style="color:var(--accent);">CC</span>O</h2>
+        <p data-ru="Ресторан в Атырау" data-kz="Атыраудағы мейрамхана" data-en="Restaurant in Atyrau">Ресторан в Атырау</p>
+        <div class="hero-buttons">
+            <a href="#menu" class="btn btn-primary" data-ru="Посмотреть меню" data-kz="Мәзірді қарау" data-en="View Menu">Посмотреть меню</a>
+            <a href="#contacts" class="btn btn-outline" data-ru="Забронировать" data-kz="Брондау" data-en="Reserve">Забронировать</a>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <div class="section-title fade-in">
+        <h2 data-ru="О нас" data-kz="Біз туралы" data-en="About Us">О нас</h2>
+        <div class="divider"></div>
+        <p data-ru="Вкусная еда, уютная атмосфера, отличный сервис" data-kz="Дәмді тамақ, ыңғайлы атмосфера, тамыз қызмет" data-en="Delicious food, cozy atmosphere, excellent service">Вкусная еда, уютная атмосфера, отличный сервис</p>
+    </div>
+    <div class="about-grid fade-in">
+        <div class="about-image">
+            <div style="background: linear-gradient(135deg, #c8956c 0%, #d4a574 50%, #c8956c 100%); width:100%; height:400px; border-radius:5px; display:flex; align-items:center; justify-content:center; color:white; font-family:Playfair Display; font-size:2rem; text-align:center; padding:40px;">
+                <div>
+                    <div style="font-size:2rem; margin-bottom:20px; font-family:Playfair Display; color:white; letter-spacing:8px;">TOCCO</div>
+                    <div>TOCCO</div>
+                    <div style="font-size:1rem; opacity:0.8; margin-top:10px;">Coffee & Pizza</div>
+                </div>
+            </div>
+        </div>
+        <div class="about-text">
+            <h3 data-ru="Добро пожаловать в TOCCO" data-kz="TOCCO-ға қош келдіңіз" data-en="Welcome to TOCCO">Добро пожаловать в TOCCO</h3>
+            <p data-ru="TOCCO Restaurant — это место, где встречаются вкусная еда и теплая атмосфера. Мы предлагаем широкий выбор блюд: от сытных завтраков и ароматной пиццы до изысканных супов и десертов." data-kz="TOCCO Restaurant — дәмді тамақ пен жылы атмосфера кездесетін жер. Біз таңғы ас, хош иісті пицца, ас үй сорпалары мен десерттердің кең таңдауын ұсынамыз." data-en="TOCCO Restaurant is a place where delicious food meets warm atmosphere. We offer a wide selection of dishes: from hearty breakfasts and aromatic pizza to exquisite soups and desserts.">
+                TOCCO Restaurant — это место, где встречаются вкусная еда и теплая атмосфера. Мы предлагаем широкий выбор блюд: от сытных завтраков и ароматной пиццы до изысканных супов и десертов.
+            </p>
+            <p data-ru="Наше меню включает блюда европейской и азиатской кухни, приготовленные из свежих ингредиентов. Каждое блюдо — это результат работы наших талантливых шеф-поваров." data-kz="Біздің мәзір еуропалық және азиялық тағамдарды, таза ингредиенттерден дайындалған тағамдарды қамтиды. Әр тағам — біздің талантты аспаздарымыздың жұмысының нәтижесі." data-en="Our menu includes European and Asian cuisine dishes prepared from fresh ingredients. Each dish is the result of our talented chefs' work.">
+                Наше меню включает блюда европейской и азиатской кухни, приготовленные из свежих ингредиентов. Каждое блюдо — это результат работы наших талантливых шеф-поваров.
+            </p>
+            <p data-ru="Приходите к нам, чтобы насладиться отличной едой, ароматным кофе и приятной компанией!" data-kz="Бізге керемет тамақ, хош иісті кофе және жағымды компаниямен рахаттану үшін келіңіз!" data-en="Come to us to enjoy great food, aromatic coffee and pleasant company!">
+                Приходите к нам, чтобы насладиться отличной едой, ароматным кофе и приятной компанией!
+            </p>
+        </div>
+    </div>
+    <div class="features fade-in">
+        <div class="feature">
+            <div class="feature-icon" style="font-size:1.5rem; color:var(--accent);"></div>
+            <h4 data-ru="Разнообразное меню" data-kz="Әртүрлі мәзір" data-en="Diverse Menu">Разнообразное меню</h4>
+            <p data-ru="Более 50 позиций на любой вкус" data-kz="Кез келген талғамға сай 50-ден астам позиция" data-en="Over 50 items for every taste">Более 50 позиций на любой вкус</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon" style="font-size:1.5rem; color:var(--accent);"></div>
+            <h4 data-ru="Кофе и напитки" data-kz="Кофе және сусындар" data-en="Coffee & Drinks">Кофе и напитки</h4>
+            <p data-ru="Авторский кофе, чай, лимонады" data-kz="Авторлық кофе, шай, лимонадтар" data-en="Signature coffee, tea, lemonades">Авторский кофе, чай, лимонады</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon" style="font-size:1.5rem; color:var(--accent);"></div>
+            <h4 data-ru="Уютная атмосфера" data-kz="Ыңғайлы атмосфера" data-en="Cozy Atmosphere">Уютная атмосфера</h4>
+            <p data-ru="Идеально для встреч и отдыха" data-kz="Кездесулер және демалу үшін тамаша" data-en="Perfect for meetings and relaxation">Идеально для встреч и отдыха</p>
+        </div>
+    </div>
+</section>
+
+<section id="menu" class="menu-section" style="max-width:100%;">
+    <div class="section-title fade-in">
+        <h2 data-ru="Наше меню" data-kz="Біздің мәзір" data-en="Our Menu">Наше меню</h2>
+        <div class="divider"></div>
+        <p data-ru="Выберите язык меню" data-kz="Мәзір тілін таңдаңыз" data-en="Choose menu language">Выберите язык меню</p>
+    </div>
+    <div class="menu-tabs fade-in">
+        <button class="menu-tab active" onclick="switchMenu('ru')" data-ru="Русский" data-kz="Орысша" data-en="Russian">Русский</button>
+        <button class="menu-tab" onclick="switchMenu('kz')" data-ru="Қазақша" data-kz="Қазақша" data-en="Kazakh">Қазақша</button>
+        <button class="menu-tab" onclick="switchMenu('en')" data-ru="English" data-kz="English" data-en="English">English</button>
+    </div>
+
+    <div id="menu-ru" class="menu-content active">
+        <div class="menu-grid">
+            <div class="menu-category">
+                <h3>Завтраки</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Завтрак классический</h4><p>Микс салат, охотничьи колбаски, фасоль в томатном соусе, оладушки из цукини, глазунья, яйцо пашот и тост с маслом</p></div><div class="menu-item-price">2700 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Завтрак по-деревенски</h4><p>Обжаренный картофель с кусочками ветчины и яйцом, микс салата и тостами с маслом</p></div><div class="menu-item-price">2100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Картофельные палочки с лососем</h4><p>В панировке с слабо-соленым лососем, микс салатом, соус ранч</p></div><div class="menu-item-price">2400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Сырники с соленой карамелью</h4><p>Творожные сырники с собственной карамелью и морской солью</p></div><div class="menu-item-price">2400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Венские вафли с мороженым</h4><p>С карамельным топпингом</p></div><div class="menu-item-price">2000 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Каша на выбор</h4><p>Овсянка/рис на молоке с маслом и свежими фруктами</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Супы</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Том Ям</h4><p>Тайский суп с креветками, кальмаром и лососем, с рисом, кунжутом и лаймом</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Рамен с курицей</h4><p>Пшеничная лапша, грибы шиитаке, нори, слайсы курицы, яйцо, кунжут</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Рамен с говядиной</h4><p>Пшеничная лапша, грибы шиитаке, нори, слайсы говядины, яйцо, кунжут</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Суп куриный с яичной лапшой</h4><p>Лапша собственного приготовления, куриный бульон, курица</p></div><div class="menu-item-price">1700 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Чечевичный суп</h4><p>Со сливками, сухарями и лимоном</p></div><div class="menu-item-price">1700 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Пицца</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Капричоза</h4><p>Пицца-соус, говяжья ветчина, шампиньоны, смесь сыров</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Цыпленок ранч</h4><p>Пицца-соус, запеченный цыпленок, помидоры, смесь сыров, соус ранч</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Пепперони</h4><p>Пицца-соус, тонкие слайсы пепперони, смесь сыров</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Маргарита</h4><p>Пицца-соус, свежие томаты, смесь сыров</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Мясное ассорти</h4><p>Пицца-соус, смесь сыров, пепперони, ветчина, бекон, соус барбекю</p></div><div class="menu-item-price">4100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Тоссо со шпинатом</h4><p>Пицца-соус, смесь сыров, курица, шпинат</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Курица с ананасами</h4><p>Пицца-соус, смесь сыров, курица, ананас</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Салаты</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Цезарь с курицей</h4><p>Айсберг, помидоры черри, запеченная курица, сухари, соус ранч, яйцо</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Цезарь с креветками</h4><p>Айсберг, помидоры черри, креветки, сухари, соус ранч, яйцо</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Свежий салат с зеленью</h4><p>Огурцы, помидоры, петрушка, укроп, оливковое масло или майонез</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Салат с баклажаном</h4><p>Обжаренные баклажаны, микс салата, помидоры, кисло-сладкий соус, творожный сыр</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Греческий</h4><p>Огурцы, помидоры, болгарский перец, листья салата, красный лук, оливки, сыр фета, оливковое масло</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Горячее</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Паста с курицей</h4><p>Сливочная паста лингвини, шампиньоны, куриное филе</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Паста с креветками</h4><p>Паста в соусе песто, креветки, запеченный болгарский перец</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Боул с семгой</h4><p>Рис, огурцы, помидоры, микс салата, кукуруза, семга, ореховый соус</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Боул с курицей</h4><p>Рис, огурцы, помидоры черри, микс салата, грибы, ореховый соус</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Курица карри</h4><p>Панированная курочка в соусе карри со сливками, овощи, рис, кунжут</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Говяжья вырезка в сливочном соусе</h4><p>С овощами, рисом, кунжутом</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Сэндвичи и бургеры</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Бургер куриный</h4><p>Помидоры, салат, куриное филе в панировке, фирменный соус</p></div><div class="menu-item-price">2500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Бургер говяжий</h4><p>Помидоры, салат, говяжья котлета, фирменный соус</p></div><div class="menu-item-price">3200 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Чиз сэндвич</h4><p>Обжаренные тосты, смесь сыров, сырный соус</p></div><div class="menu-item-price">1300 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Сэндвич с курицей</h4><p>Тосты, свежие овощи, запеченная курочка, фирменный соус</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Сэндвич с пепперони</h4><p>Тосты, пицца-соус, пепперони, смесь сыров</p></div><div class="menu-item-price">1300 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Кофе</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Латте 250/350/450мл</h4><p>Молочный кофейный напиток с эспрессо и легкой пенкой</p></div><div class="menu-item-price">1000/1300/1400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Капучино 250/350/450мл</h4><p>Сбалансированный кофе с плотной пенкой, молоком и эспрессо</p></div><div class="menu-item-price">1100/1400/1500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Американо 250/350мл</h4><p>Кофе на основе воды и эспрессо</p></div><div class="menu-item-price">950/1050 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Раф 250/350мл</h4><p>Сливочный кофе на основе сливок, сиропа и эспрессо</p></div><div class="menu-item-price">1400/1600 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Флэт Уайт</h4><p>Крепкий кофе на основе двух шотов эспрессо, молока с минимальной пеной</p></div><div class="menu-item-price">1100 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Холодные напитки</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Бамбл</h4><p>Апельсиновый сок, карамель, шот эспрессо</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Айс Урбеч</h4><p>Арахисовый урбеч, мороженое, молоко и эспрессо</p></div><div class="menu-item-price">2000 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Фраппучино классический</h4><p>Молочный напиток с эспрессо, сиропом, мороженым и молоком</p></div><div class="menu-item-price">2000 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Айс Матча с клубникой</h4><p>Напиток на основе клубники, молока и матчи</p></div><div class="menu-item-price">1700 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Матча</h4><p>Японский чай матча, доступный в горячем/холодном виде</p></div><div class="menu-item-price">1300 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Чай</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Ташкентский 0.5/1л</h4><p>Цитрусовый чай с мятой, медом или наватом</p></div><div class="menu-item-price">1400/2800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Гранатовый 0.5/1л</h4><p>Рубиновый чай на основе гранатового сока</p></div><div class="menu-item-price">1400/2800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Персик-ромашка 0.5/1л</h4><p>Чай на основе ромашки, персикового пюре и меда</p></div><div class="menu-item-price">1400/2800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Малина-имбирь 0.5/1л</h4><p>Пряный чай на основе ягод малины и имбиря</p></div><div class="menu-item-price">1400/2800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Молочный улун 0.5/1л</h4><p>Зеленый чай с оттенком сливочности</p></div><div class="menu-item-price">900/1800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Зеленый/Черный чай 0.5/1л</h4><p>Классический листовой чай</p></div><div class="menu-item-price">900/1800 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Десерты</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Chunky в ассортименте</h4><p>Темный/белый шоколад с миндалем</p></div><div class="menu-item-price">600 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Пончики в ассортименте</h4><p>Шоколадный, клубничный и др.</p></div><div class="menu-item-price">800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Чизкейк в ассортименте</h4><p>Шоколадный, черный лес, Нью-Йорк, клубничный, малиновый, черничный, банановый</p></div><div class="menu-item-price">1150 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Круассаны в ассортименте</h4><p>Миндальный, шоколадный, классический</p></div><div class="menu-item-price">1200 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Гарниры и выпечка</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Картофель фри с соусом</h4><p>На выбор</p></div><div class="menu-item-price">1100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Картофельное пюре</h4><p></p></div><div class="menu-item-price">1000 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Рис</h4><p></p></div><div class="menu-item-price">500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Баурсаки</h4><p>Со сметаной и сгущенкой</p></div><div class="menu-item-price">1200 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Хлеб с чесночным маслом</h4><p>Тосты с сыром моцарелла</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+            </div>
+        </div>
+        <p class="menu-note">* К меню добавляется 10% обслуживание. При аллергии сообщите официанту.</p>
+    </div>
+
+    <div id="menu-kz" class="menu-content">
+        <div class="menu-grid">
+            <div class="menu-category">
+                <h3>Таңғы ас</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Классикалық таңғы ас</h4><p>Салат миксі, аңшылық шұжық, қызанақ соусындағы бұршақ, кабачктен жасалған қуырдақ, қуырылған жұмыртқа, пашот жұмыртқа және майлы тост</p></div><div class="menu-item-price">2700 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Ауылдық таңғы ас</h4><p>Қуырылған картоп, шынжыр кесектері және жұмыртқа, салат миксі және майлы тост</p></div><div class="menu-item-price">2100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Картоп таяқшалары лососьбен</h4><p>Салқындатылған лосось, салат миксі, ранч соусы</p></div><div class="menu-item-price">2400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Тұзды карамельді сырники</h4><p>Үй карамелі және теңіз тұзы қосылған сырники</p></div><div class="menu-item-price">2400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Венский вафлдары балмұздақпен</h4><p>Карамельді топпинг қосылған</p></div><div class="menu-item-price">2000 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Таңдаулы ботқа</h4><p>Жұмсақ/күріш сүтте, май және жаңа жемістер</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Сорпалар</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Том Ям</h4><p>Креветкалар, кальмар және лосось қосылған тай сорпасы, күріш, күнжіт және лайм</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Тауықты рамен</h4><p>Бидай кеспе, шиитаке саңырауқұлақтары, нори, тауық слайстары, жұмыртқа, күнжіт</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Сиыр етті рамен</h4><p>Бидай кеспе, шиитаке саңырауқұлақтары, нори, сиыр ет слайстары, жұмыртқа, күнжіт</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Жұмыртқа кеспелі тауық сорпасы</h4><p>Үй кеспесі, тауық бульоны, тауық</p></div><div class="menu-item-price">1700 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Маш сорпасы</h4><p>Қаймақ, құртқалар және лимон қосылған</p></div><div class="menu-item-price">1700 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Пицца</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Капричоза</h4><p>Пицца соусы, сиыр шынжыры, шампиньондар, ірімшік қоспасы</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Ранч тауығы</h4><p>Пицца соусы, пісірілген тауық, қызанақ, ірімшік қоспасы, ранч соусы</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Пепперони</h4><p>Пицца соусы, жұқа пепперони слайстары, ірімшік қоспасы</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Маргарита</h4><p>Пицца соусы, жаңа қызанақ, ірімшік қоспасы</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Ет ассорти</h4><p>Пицца соусы, ірімшік қоспасы, пепперони, шынжыр, бекон, барбекю соусы</p></div><div class="menu-item-price">4100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Шпинатты Тоссо</h4><p>Пицца соусы, ірімшік қоспасы, тауық, шпинат</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Ананасты тауық</h4><p>Пицца соусы, ірімшік қоспасы, тауық, ананас</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Салаттар</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Тауықты Цезарь</h4><p>Айсберг, черри қызанақтары, пісірілген тауық, құртқалар, ранч соусы, жұмыртқа</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Креветкалы Цезарь</h4><p>Айсберг, черри қызанақтары, креветкалар, құртқалар, ранч соусы, жұмыртқа</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Жасымықты жаңа салат</h4><p>Қияр, қызанақ, петрушка, аскөк, зәйтүн майы немесе майонез</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Баклажанды салат</h4><p>Қуырылған баклажандар, салат миксі, қызанақ, қышқыл-тәтті соус, сүзбе ірімшігі</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Грек салаты</h4><p>Қияр, қызанақ, болгар бұрышы, салат жапырақтары, қызыл пияз, зәйтүн, фета ірімшігі, зәйтүн майы</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Ыстық тағамдар</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Тауықты паста</h4><p>Қаймақты лингвини пастасы, шампиньондар, тауық филесі</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Креветкалы паста</h4><p>Песто соусындағы паста, креветкалар, пісірілген болгар бұрышы</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Семга боулы</h4><p>Күріш, қияр, қызанақ, салат миксі, жүгері, семга, жаңғақ соусы</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Тауықты боул</h4><p>Күріш, қияр, черри қызанақтары, салат миксі, саңырауқұлақтар, жаңғақ соусы</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Карри тауығы</h4><p>Қаймақты карри соусындағы панировкалы тауық, көкөністер, күріш, күнжіт</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Қаймақты соустағы сиыр еті</h4><p>Көкөністер, күріш, күнжіт</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Сэндвичтер мен бургерлер</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Тауықты бургер</h4><p>Қызанақ, салат, панировкалы тауық филесі, фирмалық соус</p></div><div class="menu-item-price">2500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Сиыр етті бургер</h4><p>Қызанақ, салат, сиыр ет котлеті, фирмалық соус</p></div><div class="menu-item-price">3200 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Чиз сэндвич</h4><p>Қуырылған тосттар, ірімшік қоспасы, сырлы соус</p></div><div class="menu-item-price">1300 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Тауықты сэндвич</h4><p>Тосттар, жаңа көкөністер, пісірілген тауық, фирмалық соус</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Пепперонили сэндвич</h4><p>Тосттар, пицца соусы, пепперони, ірімшік қоспасы</p></div><div class="menu-item-price">1300 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Кофе</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Латте 250/350/450мл</h4><p>Эспрессо және жеңіл көбік қосылған сүтті кофе</p></div><div class="menu-item-price">1000/1300/1400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Капучино 250/350/450мл</h4><p>Тығыз көбік, сүт және эспрессо қосылған теңгерілген кофе</p></div><div class="menu-item-price">1100/1400/1500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Американо 250/350мл</h4><p>Су және эспрессо негізіндегі кофе</p></div><div class="menu-item-price">950/1050 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Раф 250/350мл</h4><p>Қаймақ, сироп және эспрессо негізіндегі сүтті кофе</p></div><div class="menu-item-price">1400/1600 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Флэт Уайт</h4><p>Екі эспрессо шоты, сүт негізіндегі мықты кофе</p></div><div class="menu-item-price">1100 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Салқын сусындар</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Бамбл</h4><p>Апельсин шырыны, карамель, эспрессо шоты</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Айс Урбеч</h4><p>Жер жаңғағы урбечі, балмұздақ, сүт және эспрессо</p></div><div class="menu-item-price">2000 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Классикалық фраппучино</h4><p>Эспрессо, сироп, балмұздақ және сүт қосылған сүтті сусын</p></div><div class="menu-item-price">2000 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Айс Матча құлпынаймен</h4><p>Құлпынай, сүт және матча негізіндегі сусын</p></div><div class="menu-item-price">1700 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Матча</h4><p>Жапондық матча шайы, ыстық/салқын түрде</p></div><div class="menu-item-price">1300 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Шай</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Ташкенттік 0.5/1л</h4><p>Жұпар, бал немесе нават қосылған цитрус шайы</p></div><div class="menu-item-price">1400/2800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Анарлы 0.5/1л</h4><p>Анар шырыны негізіндегі рубинді шай</p></div><div class="menu-item-price">1400/2800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Шабдалы-ромашка 0.5/1л</h4><p>Ромашка, шабдалы пюресі және бал негізіндегі шай</p></div><div class="menu-item-price">1400/2800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Малина-зімбір 0.5/1л</h4><p>Малина жемістері және зімбір негізіндегі дәмді шай</p></div><div class="menu-item-price">1400/2800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Сүтті улун 0.5/1л</h4><p>Сүтті дәмі бар жасыл шай</p></div><div class="menu-item-price">900/1800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Жасыл/Қара шай 0.5/1л</h4><p>Классикалық жапырақты шай</p></div><div class="menu-item-price">900/1800 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Десерттер</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Chunky түрлі-түсті</h4><p>Қара/ақ шоколад бадеммен</p></div><div class="menu-item-price">600 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Пончиктер түрлі-түсті</h4><p>Шоколадты, құлпынайлы және т.б.</p></div><div class="menu-item-price">800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Чизкейк түрлі-түсті</h4><p>Шоколадты, қара орман, Нью-Йорк, құлпынайлы, малиналы, қара өрік, банан</p></div><div class="menu-item-price">1150 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Круассандар түрлі-түсті</h4><p>Бадемді, шоколадты, классикалық</p></div><div class="menu-item-price">1200 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Гарнирлер мен нан өнімдері</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Соуспен картоп фри</h4><p>Таңдау бойынша</p></div><div class="menu-item-price">1100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Картоп пюресі</h4><p></p></div><div class="menu-item-price">1000 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Күріш</h4><p></p></div><div class="menu-item-price">500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Баурсактар</h4><p>Сметана және қоюланған сүтпен</p></div><div class="menu-item-price">1200 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Сарымсақ майымен нан</h4><p>Моцарелла ірімшігімен тосттар</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+            </div>
+        </div>
+        <p class="menu-note">* Мәзірге 10% қызмет көрсету қосылады. Аллергия болса, официантқа хабарлаңыз.</p>
+    </div>
+
+    <div id="menu-en" class="menu-content">
+        <div class="menu-grid">
+            <div class="menu-category">
+                <h3>Breakfast</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Classic Breakfast</h4><p>Mixed salad, hunting sausages, beans in tomato sauce, zucchini pancakes, fried egg, poached egg and buttered toast</p></div><div class="menu-item-price">2700 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Country Breakfast</h4><p>Fried potatoes with ham pieces and egg, mixed salad and buttered toasts</p></div><div class="menu-item-price">2100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Potato Sticks with Salmon</h4><p>Breaded with lightly salted salmon, mixed salad, ranch sauce</p></div><div class="menu-item-price">2400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Syrniki with Salted Caramel</h4><p>Cottage cheese pancakes with homemade caramel and sea salt</p></div><div class="menu-item-price">2400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Viennese Waffles with Ice Cream</h4><p>With caramel topping</p></div><div class="menu-item-price">2000 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Porridge of Choice</h4><p>Oatmeal/rice with milk, butter and fresh fruits</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Soups</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Tom Yum</h4><p>Thai soup with shrimp, squid and salmon, with rice, sesame and lime</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Ramen with Chicken</h4><p>Wheat noodles, shiitake mushrooms, nori, chicken slices, egg, sesame</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Ramen with Beef</h4><p>Wheat noodles, shiitake mushrooms, nori, beef slices, egg, sesame</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Chicken Soup with Egg Noodles</h4><p>Homemade noodles, chicken broth, chicken</p></div><div class="menu-item-price">1700 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Lentil Soup</h4><p>With cream, croutons and lemon</p></div><div class="menu-item-price">1700 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Pizza</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Capricciosa</h4><p>Pizza sauce, beef ham, champignons, cheese mix</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Chicken Ranch</h4><p>Pizza sauce, baked chicken, tomatoes, cheese mix, ranch sauce</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Pepperoni</h4><p>Pizza sauce, thin pepperoni slices, cheese mix</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Margherita</h4><p>Pizza sauce, fresh tomatoes, cheese mix</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Meat Assorti</h4><p>Pizza sauce, cheese mix, pepperoni, ham, bacon, BBQ sauce</p></div><div class="menu-item-price">4100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Tosso with Spinach</h4><p>Pizza sauce, cheese mix, chicken, spinach</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Chicken with Pineapple</h4><p>Pizza sauce, cheese mix, chicken, pineapple</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Salads</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Caesar with Chicken</h4><p>Iceberg, cherry tomatoes, baked chicken, croutons, ranch sauce, egg</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Caesar with Shrimp</h4><p>Iceberg, cherry tomatoes, shrimp, croutons, ranch sauce, egg</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Fresh Salad with Greens</h4><p>Cucumbers, tomatoes, parsley, dill, olive oil or mayonnaise</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Eggplant Salad</h4><p>Fried eggplants, mixed salad, tomatoes, sweet and sour sauce, cottage cheese</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Greek Salad</h4><p>Cucumbers, tomatoes, bell pepper, lettuce leaves, red onion, olives, feta cheese, olive oil</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Main Courses</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Pasta with Chicken</h4><p>Creamy linguini pasta, champignons, chicken fillet</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Pasta with Shrimp</h4><p>Pasta in pesto sauce, shrimp, baked bell pepper</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Bowl with Salmon</h4><p>Rice, cucumbers, tomatoes, mixed salad, corn, salmon, nut sauce</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Bowl with Chicken</h4><p>Rice, cucumbers, cherry tomatoes, mixed salad, mushrooms, nut sauce</p></div><div class="menu-item-price">2900 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Chicken Curry</h4><p>Breaded chicken in curry sauce with cream, vegetables, rice, sesame</p></div><div class="menu-item-price">3100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Beef Tenderloin in Cream Sauce</h4><p>With vegetables, rice, sesame</p></div><div class="menu-item-price">3400 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Sandwiches & Burgers</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Chicken Burger</h4><p>Tomatoes, lettuce, breaded chicken fillet, signature sauce</p></div><div class="menu-item-price">2500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Beef Burger</h4><p>Tomatoes, lettuce, beef patty, signature sauce</p></div><div class="menu-item-price">3200 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Cheese Sandwich</h4><p>Fried toasts, cheese mix, cheese sauce</p></div><div class="menu-item-price">1300 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Chicken Sandwich</h4><p>Toasts, fresh vegetables, baked chicken, signature sauce</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Pepperoni Sandwich</h4><p>Toasts, pizza sauce, pepperoni, cheese mix</p></div><div class="menu-item-price">1300 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Coffee</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Latte 250/350/450ml</h4><p>Milk coffee drink with espresso and light foam</p></div><div class="menu-item-price">1000/1300/1400 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Cappuccino 250/350/450ml</h4><p>Balanced coffee with thick foam, milk and espresso</p></div><div class="menu-item-price">1100/1400/1500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Americano 250/350ml</h4><p>Coffee based on water and espresso</p></div><div class="menu-item-price">950/1050 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Raf 250/350ml</h4><p>Creamy coffee based on cream, syrup and espresso</p></div><div class="menu-item-price">1400/1600 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Flat White</h4><p>Strong coffee based on two espresso shots, milk with minimal foam</p></div><div class="menu-item-price">1100 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Cold Drinks</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Bumble</h4><p>Orange juice, caramel, espresso shot</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Ice Urbech</h4><p>Peanut urbech, ice cream, milk and espresso</p></div><div class="menu-item-price">2000 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Classic Frappuccino</h4><p>Milk drink with espresso, syrup, ice cream and milk</p></div><div class="menu-item-price">2000 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Ice Matcha with Strawberry</h4><p>Drink based on strawberry, milk and matcha</p></div><div class="menu-item-price">1700 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Matcha</h4><p>Japanese matcha tea, available hot/cold</p></div><div class="menu-item-price">1300 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Tea</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Tashkent 0.5/1L</h4><p>Citrus tea with mint, honey or navat</p></div><div class="menu-item-price">1400/2800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Pomegranate 0.5/1L</h4><p>Ruby tea based on pomegranate juice</p></div><div class="menu-item-price">1400/2800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Peach-Chamomile 0.5/1L</h4><p>Tea based on chamomile, peach puree and honey</p></div><div class="menu-item-price">1400/2800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Raspberry-Ginger 0.5/1L</h4><p>Spicy tea based on raspberry berries and ginger</p></div><div class="menu-item-price">1400/2800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Milk Oolong 0.5/1L</h4><p>Green tea with creamy notes</p></div><div class="menu-item-price">900/1800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Green/Black Tea 0.5/1L</h4><p>Classic leaf tea</p></div><div class="menu-item-price">900/1800 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Desserts</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>Chunky Assorted</h4><p>Dark/white chocolate with almonds</p></div><div class="menu-item-price">600 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Donuts Assorted</h4><p>Chocolate, strawberry and others</p></div><div class="menu-item-price">800 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Cheesecake Assorted</h4><p>Chocolate, black forest, New York, strawberry, raspberry, blueberry, banana</p></div><div class="menu-item-price">1150 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Croissants Assorted</h4><p>Almond, chocolate, classic</p></div><div class="menu-item-price">1200 &#8376;</div></div>
+            </div>
+            <div class="menu-category">
+                <h3>Sides & Bakery</h3>
+                <div class="menu-item"><div class="menu-item-info"><h4>French Fries with Sauce</h4><p>Of choice</p></div><div class="menu-item-price">1100 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Mashed Potatoes</h4><p></p></div><div class="menu-item-price">1000 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Rice</h4><p></p></div><div class="menu-item-price">500 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Baursaki</h4><p>With sour cream and condensed milk</p></div><div class="menu-item-price">1200 &#8376;</div></div>
+                <div class="menu-item"><div class="menu-item-info"><h4>Garlic Bread</h4><p>Toasts with mozzarella cheese</p></div><div class="menu-item-price">1500 &#8376;</div></div>
+            </div>
+        </div>
+        <p class="menu-note">* 10% service charge added to the menu. Please inform the waiter about allergies.</p>
+    </div>
+</section>
+
+<section id="contacts">
+    <div class="section-title fade-in">
+        <h2 data-ru="Контакты" data-kz="Байланыс" data-en="Contacts">Контакты</h2>
+        <div class="divider"></div>
+        <p data-ru="Мы всегда рады вам!" data-kz="Біз сізді әрқашан қуана қарсы аламыз!" data-en="We are always happy to see you!">Мы всегда рады вам!</p>
+    </div>
+    <div class="contacts-grid fade-in">
+        <div class="contact-info">
+            <h3 data-ru="Свяжитесь с нами" data-kz="Бізбен байланысыңыз" data-en="Get in Touch">Свяжитесь с нами</h3>
+
+            <div class="contact-item">
+                <div class="contact-icon">&#9742;</div>
+                <div class="contact-details">
+                    <h4 data-ru="Телефон" data-kz="Телефон" data-en="Phone">Телефон</h4>
+                    <a href="tel:+77007156795">+7 700 715 67 95</a>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">&#128205;</div>
+                <div class="contact-details">
+                    <h4 data-ru="Адрес" data-kz="Мекенжай" data-en="Address">Адрес</h4>
+                    <p data-ru="Атырау, Кенжебай Маденова 7а" data-kz="Атырау, Кенжебай Маденов 7а" data-en="Atyrau, Kenzhebay Madenov 7a">Атырау, Кенжебай Маденова 7а</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">&#128336;</div>
+                <div class="contact-details">
+                    <h4 data-ru="Режим работы" data-kz="Жұмыс уақыты" data-en="Working Hours">Режим работы</h4>
+                    <p data-ru="Будни: 10:00–22:00, Выходные: 12:00–00:00" data-kz="Жұмыс күндері: 10:00–22:00, Демалыс күндері: 12:00–00:00" data-en="Weekdays: 10:00–22:00, Weekends: 12:00–00:00">Будни: 10:00–22:00, Выходные: 12:00–00:00</p>
+                </div>
+            </div>
+
+
+
+            <div class="contact-item">
+                <div class="contact-icon">&#128247;</div>
+                <div class="contact-details">
+                    <h4 data-ru="Instagram" data-kz="Instagram" data-en="Instagram">Instagram</h4>
+                    <a href="https://instagram.com/tocco.restaurant" target="_blank">@tocco.restaurant</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-map">
+            <div class="map-placeholder">
+                <h4 data-ru="Мы на карте" data-kz="Біз картада" data-en="Find Us on Map">Мы на карте</h4>
+                <p data-ru="Атырау, Кенжебай Маденова 7а" data-kz="Атырау, Кенжебай Маденов 7а" data-en="Atyrau, Kenzhebay Madenov 7a">Атырау, Кенжебай Маденова 7а</p>
+                <a href="https://2gis.kz/atyrau/firm/70000001069879233" target="_blank" class="map-link" data-ru="Открыть карту" data-kz="Картаны ашу" data-en="Open Map">Открыть карту</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <h3>TO<span>CC</span>O <span style="font-size:0.6em; color:rgba(255,255,255,0.5);">Restaurant</span></h3>
+            <p data-ru="Вкусная еда, уютная атмосфера, отличный сервис. Ждем вас в гости!" data-kz="Дәмді тамақ, ыңғайлы атмосфера, тамыз қызмет. Сізді күтеміз!" data-en="Delicious food, cozy atmosphere, excellent service. We are waiting for you!">
+                Вкусная еда, уютная атмосфера, отличный сервис. Ждем вас в гости!
+            </p>
+        </div>
+        <div class="footer-links">
+            <h4 data-ru="Навигация" data-kz="Навигация" data-en="Navigation">Навигация</h4>
+            <ul>
+                <li><a href="#about" data-ru="О нас" data-kz="Біз туралы" data-en="About">О нас</a></li>
+                <li><a href="#menu" data-ru="Меню" data-kz="Мәзір" data-en="Menu">Меню</a></li>
+                <li><a href="#contacts" data-ru="Контакты" data-kz="Байланыс" data-en="Contacts">Контакты</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4 data-ru="Контакты" data-kz="Байланыс" data-en="Contacts">Контакты</h4>
+            <ul>
+                <li><a href="tel:+77007156795">+7 700 715 67 95</a></li>
+                <li><a href="#" data-ru="Атырау, Кенжебай Маденова 7а" data-kz="Атырау, Кенжебай Маденов 7а" data-en="Atyrau, Kenzhebay Madenov 7a">Атырау, Кенжебай Маденова 7а</a></li>
+
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 TOCCO Restaurant. <span data-ru="Все права защищены." data-kz="Барлық құқықтар қорғалған." data-en="All rights reserved.">Все права защищены.</span></p>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    function toggleMenu() {
+        document.getElementById('mainNav').classList.toggle('active');
+    }
+
+    // Menu language switcher
+    function switchMenu(lang) {
+        document.querySelectorAll('.menu-content').forEach(el => el.classList.remove('active'));
+        document.getElementById('menu-' + lang).classList.add('active');
+        document.querySelectorAll('.menu-tab').forEach(el => el.classList.remove('active'));
+        event.target.classList.add('active');
+    }
+
+    // Site language switcher
+    function setLang(lang) {
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        document.querySelectorAll('[data-ru]').forEach(el => {
+            if (el.tagName === 'A' || el.tagName === 'BUTTON') {
+                if (el.textContent.trim()) {
+                    el.textContent = el.getAttribute('data-' + lang);
+                }
+            } else {
+                el.textContent = el.getAttribute('data-' + lang);
+            }
+        });
+    }
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                document.getElementById('mainNav').classList.remove('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
